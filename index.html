@@ -4,24 +4,26 @@
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>Home</title>
+	<link rel="stylesheet" href="style.css">
   </head>
 
   <body>
     <div class="page">
-      <nav class="sidebar">
-        <div class="logo">📰 Blog</div>
-
-        <a href="index.html" class="active">
-          <span class="icon">🏠</span> Home
-        </a>
-
-        <a href="explore.html"> <span class="icon">🔍</span> Explore </a>
-
-        <a href="profile.html"> <span class="icon">👤</span> Profile </a>
-
-        <a href="settings.html"> <span class="icon">⚙️</span> Settings </a>
-      </nav>
-
+        
+		<!--Sidebar-->
+		<div class="sidebar">
+			<div class="logo">
+				<img class="logo-image" src="media/ImpressMe.png" alt="logo">
+			</div>
+			<ul>
+				<li><a class="nav-item" href="index.html"><span class="icon">🏠</span> Home</a></li>
+				<li><a class="nav-item" href="explore.html"> <span class="icon">🔍</span> Explore </a></li>
+				<li><a class="nav-item" href="profile.html"> <span class="icon">👤</span> Profile </a></li>
+				<li><a class="nav-item" href="settings.html"> <span class="icon">⚙️</span> Settings </a></li>
+				<li><a class="nav-item" href="messges.html"> <span class="icon">📩<span>Messages</a></li>
+			</ul>
+		</div>
+		
       <div class="divider"></div>
 
       <main id="feed">
@@ -53,6 +55,13 @@
 
           <div class="post-content">
             Another post example inside the feed container.
+          </div>
+
+          <div class="post-image">
+            <img
+              src="/media/nvidia.png"
+              alt="nvidia left the chinesse Marcket"
+            />
           </div>
 
           <div class="post-actions">

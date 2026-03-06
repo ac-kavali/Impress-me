@@ -1,0 +1,41 @@
+body {
+  padding: 0%;
+  margin: 0;
+}
+
+.logo {
+  width: 30%;
+  height: auto;
+  margin-bottom: 0px;
+  margin-left: 0px;
+  margin-top: 0px;
+  background-color: #13131a;
+}
+
+.sidebar {
+  width: 30%;
+  height: 100vh; /* full screen height */
+  position: auto; /* stay on the left side */
+  left: 0;
+  top: 0;
+  background: #13131a;
+  padding: 20px;
+  margin: 0px;
+}
+
+.logo-image {
+  width: 150px;
+  height: auto;
+}
+
+.sidebar ul {
+  list-style: none;
+}
+.sidebar li {
+  margin: 20px 0;
+}
+.sidebar a {
+  text-decoration: none;
+  color: white;
+  font-size: 18px;
+}
