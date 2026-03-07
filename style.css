@@ -332,6 +332,11 @@ body::after {
   gap: 8px;
 }
 
+.topic-icon {
+  width: 40px;
+  filter: invert(1);
+}
+
 .topic-card {
   display: flex;
   align-items: center;
