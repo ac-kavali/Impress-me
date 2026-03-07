@@ -3,29 +3,77 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Home</title>
-	<link rel="stylesheet" href="style.css">
+    <title>Home – ImpressMe</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=DM+Sans:ital,wght@0,300;0,400;0,500;1,300&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="style.css" />
+    <link rel="icon" type="image/png" href="media/favicon.svg" />
   </head>
 
   <body>
-    <div class="page">
-        
-		<!--Sidebar-->
-		<div class="sidebar">
-			<div class="logo">
-				<img class="logo-image" src="media/ImpressMe.png" alt="logo">
-			</div>
-			<ul>
-				<li><a class="nav-item" href="index.html"><span class="icon">🏠</span> Home</a></li>
-				<li><a class="nav-item" href="explore.html"> <span class="icon">🔍</span> Explore </a></li>
-				<li><a class="nav-item" href="profile.html"> <span class="icon">👤</span> Profile </a></li>
-				<li><a class="nav-item" href="settings.html"> <span class="icon">⚙️</span> Settings </a></li>
-				<li><a class="nav-item" href="messges.html"> <span class="icon">📩<span>Messages</a></li>
-			</ul>
-		</div>
-		
-      <div class="divider"></div>
+    <!-- Top bar -->
+    <div class="topbar">
+      <a href="index.html" class="topbar-logo">
+        <img src="media/ImpressMe.png" alt="ImpressMe" />
+      </a>
+      <div class="search-wrap">
+        <svg
+          viewBox="0 0 24 24"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="2.2"
+          stroke-linecap="round"
+          stroke-linejoin="round"
+        >
+          <circle cx="11" cy="11" r="8" />
+          <line x1="21" y1="21" x2="16.65" y2="16.65" />
+        </svg>
+        <input type="text" placeholder="Search posts, topics, people…" />
+      </div>
+    </div>
 
+    <!-- ── Three-column page ── -->
+    <div class="page">
+      <!-- Sidebar -->
+      <div class="sidebar">
+        <ul>
+          <li>
+            <a class="nav-item" href="index.html">
+              <img src="icons/home.svg" alt="home" /><span>Home</span>
+            </a>
+          </li>
+          <li>
+            <a class="nav-item" href="explore.html">
+              <img src="icons/explore.svg" alt="explore" /><span>Explore</span>
+            </a>
+          </li>
+          <li>
+            <a class="nav-item" href="profile.html">
+              <img src="icons/profile.svg" alt="profile" /><span>Profile</span>
+            </a>
+          </li>
+          <li>
+            <a class="nav-item" href="settings.html">
+              <img src="icons/settings.svg" alt="settings" /><span
+                >Settings</span
+              >
+            </a>
+          </li>
+          <li>
+            <a class="nav-item" href="messages.html">
+              <img src="icons/messages.svg" alt="messages" /><span
+                >Messages</span
+              >
+            </a>
+          </li>
+        </ul>
+      </div>
+
+      <!-- Feed -->
       <main id="feed">
         <!-- Post 1 -->
         <article class="post">
@@ -33,12 +81,10 @@
             <span class="post-user">Ahmed</span>
             <span class="post-time">2 min ago</span>
           </div>
-
           <div class="post-content">
             This is the first post in the feed. JavaScript can easily update or
             remove this.
           </div>
-
           <div class="post-actions">
             <button class="like-btn">👍 Like</button>
             <button class="comment-btn">💬 Comment</button>
@@ -52,18 +98,12 @@
             <span class="post-user">John</span>
             <span class="post-time">10 min ago</span>
           </div>
-
           <div class="post-content">
             Another post example inside the feed container.
           </div>
-
           <div class="post-image">
-            <img
-              src="/media/nvidia.png"
-              alt="nvidia left the chinesse Marcket"
-            />
+            <img src="media/nvidia.png" alt="nvidia left the chinese market" />
           </div>
-
           <div class="post-actions">
             <button class="like-btn">👍 Like</button>
             <button class="comment-btn">💬 Comment</button>
@@ -71,6 +111,147 @@
           </div>
         </article>
       </main>
+
+      <!-- ── Right Panel ── -->
+      <aside class="right-panel">
+        <!-- Topics -->
+        <div>
+          <p class="panel-section-title">Browse Topics</p>
+          <div class="topics-list">
+            <a
+              class="topic-card"
+              href="topic-cybersecurity.html"
+              style="
+                --topic-color: rgba(255, 50, 80, 0.12);
+                --topic-border: rgba(255, 80, 100, 0.45);
+              "
+            >
+              <img
+                class="cybersecurity-icon"
+                src="media/cybersecurity.png"
+                alt="cybersecurity"
+              />
+              <div class="topic-info">
+                <div class="topic-name">Cybersecurity</div>
+                <div class="topic-count">2.4k posts</div>
+              </div>
+              <span class="topic-arrow">›</span>
+            </a>
+
+            <a
+              class="topic-card"
+              href="topic-webdev.html"
+              style="
+                --topic-color: rgba(60, 130, 255, 0.12);
+                --topic-border: rgba(80, 150, 255, 0.45);
+              "
+            >
+              <span class="topic-icon">🌐</span>
+              <div class="topic-info">
+                <div class="topic-name">Web Dev</div>
+                <div class="topic-count">5.1k posts</div>
+              </div>
+              <span class="topic-arrow">›</span>
+            </a>
+
+            <a
+              class="topic-card"
+              href="topic-ai.html"
+              style="
+                --topic-color: rgba(140, 60, 255, 0.15);
+                --topic-border: rgba(160, 80, 255, 0.5);
+              "
+            >
+              <span class="topic-icon">🤖</span>
+              <div class="topic-info">
+                <div class="topic-name">Artificial Intelligence</div>
+                <div class="topic-count">8.9k posts</div>
+              </div>
+              <span class="topic-arrow">›</span>
+            </a>
+
+            <a
+              class="topic-card"
+              href="topic-cars.html"
+              style="
+                --topic-color: rgba(255, 160, 30, 0.12);
+                --topic-border: rgba(255, 180, 50, 0.45);
+              "
+            >
+              <span class="topic-icon">🚗</span>
+              <div class="topic-info">
+                <div class="topic-name">Cars & EVs</div>
+                <div class="topic-count">3.7k posts</div>
+              </div>
+              <span class="topic-arrow">›</span>
+            </a>
+
+            <a
+              class="topic-card"
+              href="topic-gaming.html"
+              style="
+                --topic-color: rgba(30, 220, 120, 0.12);
+                --topic-border: rgba(50, 230, 140, 0.4);
+              "
+            >
+              <span class="topic-icon">🎮</span>
+              <div class="topic-info">
+                <div class="topic-name">Gaming</div>
+                <div class="topic-count">6.2k posts</div>
+              </div>
+              <span class="topic-arrow">›</span>
+            </a>
+
+            <a
+              class="topic-card"
+              href="topic-science.html"
+              style="
+                --topic-color: rgba(0, 200, 220, 0.12);
+                --topic-border: rgba(0, 210, 230, 0.4);
+              "
+            >
+              <span class="topic-icon">🔬</span>
+              <div class="topic-info">
+                <div class="topic-name">Science</div>
+                <div class="topic-count">1.8k posts</div>
+              </div>
+              <span class="topic-arrow">›</span>
+            </a>
+
+            <a
+              class="topic-card"
+              href="topic-crypto.html"
+              style="
+                --topic-color: rgba(255, 200, 0, 0.1);
+                --topic-border: rgba(255, 200, 0, 0.4);
+              "
+            >
+              <span class="topic-icon">₿</span>
+              <div class="topic-info">
+                <div class="topic-name">Crypto & Finance</div>
+                <div class="topic-count">4.4k posts</div>
+              </div>
+              <span class="topic-arrow">›</span>
+            </a>
+          </div>
+        </div>
+
+        <!-- Trending Tags -->
+        <div>
+          <p class="panel-section-title">Trending Tags</p>
+          <div class="tags-cloud">
+            <a class="tag" href="#">#GPT5</a>
+            <a class="tag" href="#">#ZeroDay</a>
+            <a class="tag" href="#">#React19</a>
+            <a class="tag" href="#">#Tesla</a>
+            <a class="tag" href="#">#LLM</a>
+            <a class="tag" href="#">#WebAssembly</a>
+            <a class="tag" href="#">#NVIDIA</a>
+            <a class="tag" href="#">#OpenSource</a>
+            <a class="tag" href="#">#EV</a>
+          </div>
+        </div>
+      </aside>
     </div>
   </body>
 </html>
