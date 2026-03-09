@@ -13,6 +13,15 @@ body {
   overflow-x: hidden;
 }
 
+a {
+  text-decoration: none; /* hide underline by default */
+  color: blue; /* optional: set link color */
+}
+
+a:hover {
+  text-decoration: underline; /* show underline on hover */
+}
+
 /* ── Ambient background glow ── */
 body::before {
   content: "";
@@ -212,89 +221,219 @@ body::after {
 
 /* ── Post card ── */
 .post {
-  background: rgba(255, 255, 255, 0.05);
-  border: 1px solid rgba(255, 255, 255, 0.09);
-  border-radius: 18px;
+  background: rgba(255, 255, 255, 0.04);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  border-radius: 20px;
   padding: 22px;
   display: flex;
   flex-direction: column;
-  gap: 14px;
+  gap: 16px;
   transition:
     border-color 0.25s,
-    transform 0.2s;
+    transform 0.2s,
+    box-shadow 0.25s;
+  position: relative;
+  overflow: hidden;
+}
+
+.post::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(
+    ellipse at top left,
+    rgba(140, 60, 255, 0.05) 0%,
+    transparent 60%
+  );
+  pointer-events: none;
 }
 
 .post:hover {
   border-color: rgba(160, 80, 255, 0.3);
   transform: translateY(-2px);
+  box-shadow: 0 8px 32px rgba(0, 0, 0, 0.3);
 }
 
+/* ── Post header ── */
 .post-header {
   display: flex;
   justify-content: space-between;
   align-items: center;
 }
 
+.author-img {
+  width: 50px; /* control size */
+  height: 50px; /* keep width = height */
+  border-radius: 50%; /* makes it circular */
+  object-fit: cover; /* crop image if not perfectly square */
+  cursor: pointer; /* show pointer on hover */
+  border: 2px solid #ddd; /* optional border around the circle */
+  transition: transform 0.2s; /* for hover effect */
+}
+
+.post-author {
+  display: flex;
+  align-items:;
+  gap: 12px;
+}
+
+/* ── Avatar ── */
+.avatar {
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  border: 2px solid var(--av-color, #7c3aed);
+  background: color-mix(in srgb, var(--av-color, #7c3aed) 18%, #0a000f);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-family: "Syne", sans-serif;
+  font-weight: 700;
+  font-size: 0.85rem;
+  color: var(--av-color, #7c3aed);
+  flex-shrink: 0;
+  letter-spacing: 0.04em;
+}
+
+.author-meta {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
 .post-user {
   font-family: "Syne", sans-serif;
   font-weight: 700;
-  font-size: 16px;
+  font-size: 15px;
   letter-spacing: 0.02em;
+  color: white;
 }
 
 .post-time {
-  font-size: 12px;
-  color: rgba(255, 255, 255, 0.4);
+  font-size: 11px;
+  color: rgba(255, 255, 255, 0.35);
+  letter-spacing: 0.03em;
+}
+
+/* ── Options button ── */
+.options-btn {
+  background: none;
+  border: none;
+  cursor: pointer;
+  color: rgba(255, 255, 255, 0.3);
+  width: 34px;
+  height: 34px;
+  border-radius: 8px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition:
+    color 0.2s,
+    background 0.2s;
+  padding: 0;
+}
+.options-btn svg {
+  width: 20px;
+  height: 20px;
+}
+.options-btn:hover {
+  color: rgba(255, 255, 255, 0.8);
+  background: rgba(255, 255, 255, 0.07);
 }
 
 .post-content {
   font-size: 15px;
-  line-height: 1.65;
-  color: rgba(255, 255, 255, 0.8);
+  line-height: 1.7;
+  color: rgba(255, 255, 255, 0.78);
+  font-weight: 300;
 }
 
 .post-image img {
   width: 100%;
-  border-radius: 12px;
+  border-radius: 14px;
   max-height: 360px;
   object-fit: cover;
+  border: 1px solid rgba(255, 255, 255, 0.07);
 }
 
+/* ── Action bar ── */
 .post-actions {
   display: flex;
-  gap: 10px;
-  flex-wrap: wrap;
+  align-items: center;
+  gap: 4px;
+  padding-top: 12px;
+  border-top: 1px solid rgba(255, 255, 255, 0.06);
 }
 
-.post-actions button {
-  padding: 8px 18px;
+.action-btn {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  padding: 8px 14px;
   border: none;
   border-radius: 50px;
   cursor: pointer;
   font-size: 13px;
-  font-weight: 600;
+  font-weight: 500;
   font-family: "DM Sans", sans-serif;
+  background: transparent;
+  color: rgba(255, 255, 255, 0.45);
   transition:
-    opacity 0.2s,
+    color 0.2s,
+    background 0.2s,
     transform 0.15s;
 }
 
-.post-actions button:hover {
-  opacity: 0.82;
-  transform: translateY(-2px);
+.action-btn:hover {
+  transform: translateY(-1px);
 }
 
-.like-btn {
-  background: #7c3aed;
-  color: white;
+.action-icon {
+  width: 17px;
+  height: 17px;
+  flex-shrink: 0;
+  transition:
+    fill 0.2s,
+    stroke 0.2s;
 }
-.comment-btn {
-  background: rgba(255, 255, 255, 0.12);
-  color: white;
+
+.action-count {
+  font-size: 12px;
+  opacity: 0.8;
 }
+
+/* Like */
+.like-btn:hover {
+  color: #f472b6;
+  background: rgba(244, 114, 182, 0.1);
+}
+.like-btn.liked {
+  color: #f472b6;
+}
+.like-btn.liked .action-icon {
+  fill: #f472b6;
+  stroke: #f472b6;
+}
+
+/* Comment */
+.comment-btn:hover {
+  color: #a78bfa;
+  background: rgba(167, 139, 250, 0.1);
+}
+
+/* Share */
+.share-btn:hover {
+  color: #38bdf8;
+  background: rgba(56, 189, 248, 0.1);
+}
+
+/* Delete */
 .delete-btn {
-  background: rgba(220, 50, 50, 0.65);
-  color: white;
+  color: rgba(255, 255, 255, 0.25);
+}
+.delete-btn:hover {
+  color: #f87171;
+  background: rgba(248, 113, 113, 0.1);
 }
 
 /* ── Right Panel ── */
